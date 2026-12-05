@@ -7,7 +7,7 @@ from pathlib import Path
 import jsonschema
 from dotenv import find_dotenv, load_dotenv
 
-sys.path.insert(0, str(Path(__file__).parent.parent))  # reuse src/s4/model_adapter.py and model.toml
+sys.path.insert(0, str(Path(__file__).parent))  # reuse src/s4/model_adapter.py and model.toml
 from model_adapter import ModelAdapter, ModelConfig
 
 CYAN, GREEN, RESET = "\033[36m", "\033[32m", "\033[0m"
@@ -63,7 +63,7 @@ def search_incidents(args):
 # ---------- Step 2's model call and tool loop (unchanged) ----------
 
 def ask_with_tool(question, tool, function, max_steps=5):
-    config = ModelConfig.load(Path(__file__).parent.parent / "model.toml")
+    config = ModelConfig.load(Path(__file__).parent / "model.toml")
     model = ModelAdapter(replace(config, system="You are Compass, an IT-operations assistant. Be concise."))
     messages = [{"role": "user", "content": question}]
     tokens_in = tokens_out = 0

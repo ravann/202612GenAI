@@ -407,7 +407,7 @@ if __name__ == "__main__":
     prompt = ("Assign INC-0007 to erin. Then propose a low-risk change to restart print-srv-01 for INC-0007, "
               "with 'restart it again' as the rollback plan.")
     if len(sys.argv) > 1:
-        prompt = sys.argv[1]                           # or your own: python 3_safe_writes.py "Assign INC-0019 to bob"
+        prompt = sys.argv[1]                           # or your own: python 3z_safe_writes.py "Assign INC-0019 to bob"
     print(f"{YELLOW}  > run_with_tools, user asks: {prompt}{RESET}")
     r = run_with_tools(model, prompt, TOOLS, dispatch, confirm=ask_person)
     print(f"{GREEN}    model answers: {r['answer']}{RESET}")

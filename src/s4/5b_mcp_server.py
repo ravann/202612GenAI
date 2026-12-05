@@ -10,16 +10,17 @@ from servicedesk_tools import RULES, TOOLS_BY_NAME, dispatch, error
 # Two rules no client can get around: a write is refused unless you declare the host trusted, and the server
 # runs at most MAX_WRITES writes and proposals in one run.
 # An MCP client starts it as a subprocess and talks to it over stdin and stdout:
-#   python src/s4/5c_mcp_client.py
-#   or: npx @modelcontextprotocol/inspector@2.15.0 python src/s4/mcp_server.py
+#   python src/s4/5b_mcp_client.py
+#   or: npx @modelcontextprotocol/inspector@2.15.0 python src/s4/5b_mcp_server.py
 # Rule for stdio servers: stdout carries only protocol messages. Everything else goes to stderr.
 
 HOST_CONFIRMS = os.environ.get("COMPASS_HOST_CONFIRMS") == "1"   # 1 only for a host that shows every call to a person
 MAX_WRITES = 3                                                   # writes and proposals per server run
 WRITES = {"done": 0}                                             # a dict, so call() can change the count
 
+BROWN, RESET = "\033[33m", "\033[0m"
 def log(text):
-    print("[compass-servicedesk]", text, file=sys.stderr)
+    print(f"{BROWN}[compass-servicedesk] {text} {RESET}", file=sys.stderr)
 
 def confirmed_by_host(name, args):
     # The server cannot see whether a person approved the call. It trusts the host only when you say so.
@@ -44,7 +45,7 @@ def call(name, args):
 
 def about(tool, parameter):
     """The parameter's description in the tool layer, so MCP publishes the words the eval measured."""
-    return Field(description=TOOLS_BY_NAME[tool]["input_schema"]["properties"][parameter]["description"])
+    return Field(description=TOOLS_BY_NAME[tool]["input_schema"]["properties"][parameter].get("description"))
 
 # The SDK builds each tool's input schema from these type hints. Literal gives the schema an enum, with the same
 # values as in servicedesk_tools.py; Annotated adds each parameter's description from there. Patterns and bounds
@@ -108,5 +109,5 @@ for name, function, annotations in SIX_TOOLS:          # the description is the 
     server.add_tool(function, name=name, description=TOOLS_BY_NAME[name]["description"], annotations=annotations)
 
 if __name__ == "__main__":
-    log(f"serving 6 tools on stdio; host trusted to confirm writes: {HOST_CONFIRMS} (this line goes to stderr)")
+    log(f"serving 6 tools on stdio; host trusted to confirm writes: {HOST_CONFIRMS}")
     server.run("stdio")

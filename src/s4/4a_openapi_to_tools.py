@@ -8,7 +8,7 @@ CYAN, GREEN, RESET = "\033[36m", "\033[32m", "\033[0m"
 
 # Generate draft tools from ServiceDesk's OpenAPI description: one draft per operation, no model call.
 # Names come from operationId, descriptions from the summary and the docstring, schemas from the parameters
-# and the request body. The drafts mirror the API, so they still need curating (4b_curate.py).
+# and the request body. The drafts mirror the API, so a person still curates them: expose, wrap or hide.
 
 HERE = Path(__file__).parent
 SERVICEDESK_URL = os.environ.get("SERVICEDESK_URL", "http://127.0.0.1:8000")

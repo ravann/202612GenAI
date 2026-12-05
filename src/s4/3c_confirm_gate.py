@@ -7,7 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 from dotenv import find_dotenv, load_dotenv
 
-sys.path.insert(0, str(Path(__file__).parent.parent))  # reuse src/s4/model_adapter.py and model.toml
+sys.path.insert(0, str(Path(__file__).parent))  # reuse src/s4/model_adapter.py and model.toml
 from model_adapter import ModelAdapter, ModelConfig
 
 CYAN, GREEN, YELLOW, MAGENTA, RESET = "\033[36m", "\033[32m", "\033[33m", "\033[35m", "\033[0m"
@@ -72,10 +72,10 @@ def dispatch(name, args):
                 "hint": "A person declined this change. Tell the user; do not try it again unless they ask."}
     return FUNCTIONS[name](args)
 
-# ---------- The tool loop (as in 2_tool_design) ----------
+# ---------- The tool loop (as in 2z_tool_design.py) ----------
 
 def ask_with_tools(question, max_steps=6):
-    config = ModelConfig.load(Path(__file__).parent.parent / "model.toml")
+    config = ModelConfig.load(Path(__file__).parent / "model.toml")
     model = ModelAdapter(replace(config, system="You are Compass, an IT-operations assistant. Be concise."))
     messages = [{"role": "user", "content": question}]
     for step in range(1, max_steps + 1):

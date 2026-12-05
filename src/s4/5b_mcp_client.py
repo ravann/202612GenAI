@@ -12,9 +12,9 @@ CYAN, GREEN, RESET = "\033[36m", "\033[32m", "\033[0m"
 # The server writes only if the host is trusted to confirm: COMPASS_HOST_CONFIRMS=1 before you run this script.
 
 HERE = Path(__file__).parent
-SCRIPT = "mcp_server.py"
+SCRIPT = "5b_mcp_server.py"
 if len(sys.argv) > 1:
-    SCRIPT = sys.argv[1]                               # another server: python 5c_mcp_client.py 5a_mcp_one_tool.py
+    SCRIPT = sys.argv[1]                               # another server: python 5b_mcp_client.py 5a_mcp_server.py
 SERVER = StdioServerParameters(command=sys.executable,                     # the same Python and virtual environment
                                args=[str(HERE / SCRIPT)],
                                env={"SERVICEDESK_URL": os.environ.get("SERVICEDESK_URL", "http://127.0.0.1:8000"),

@@ -26,4 +26,4 @@ if __name__ == "__main__":
     assign_incident("INC-0030", "dave")
     after = servicedesk("GET", "/incidents/INC-0030")
     print(f"after:  INC-0030 assignee={after['assignee']}  status={after['status']}")
-    print("\nerin was working on this. Now it is dave's, and no one asked erin, or anyone else.")
+    print("erin was working on this. Now it is dave's")
