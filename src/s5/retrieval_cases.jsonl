@@ -1,0 +1,40 @@
+{"id": "ra-01", "kind": "answerable", "caller": "bob", "question": "The VPN client shows error VPN-809. What should I check?", "expected_doc": "RB-01"}
+{"id": "ra-02", "kind": "answerable", "caller": "bob", "question": "VPN-691 keeps coming back for one user after about a minute. What could it be?", "expected_doc": "RB-01"}
+{"id": "ra-03", "kind": "answerable", "caller": "bob", "question": "How long until a locked staff account unlocks by itself?", "expected_doc": "RB-02"}
+{"id": "ra-04", "kind": "answerable", "caller": "bob", "question": "A user lost their phone with the authenticator app and needs a new password.", "expected_doc": "RB-02"}
+{"id": "ra-05", "kind": "answerable", "caller": "bob", "question": "Outgoing mail is deferred with 451 4.7.1 for one domain. What do I do?", "expected_doc": "RB-03"}
+{"id": "ra-06", "kind": "answerable", "caller": "bob", "question": "Mail to customers bounces with 550 5.7.26.", "expected_doc": "RB-03"}
+{"id": "ra-07", "kind": "answerable", "caller": "bob", "question": "Order confirmations are slow and some customers get CHK-TIMEOUT-504.", "expected_doc": "RB-04"}
+{"id": "ra-08", "kind": "answerable", "caller": "bob", "question": "What does the ERR-REPL-LAG alert mean and when does it fire?", "expected_doc": "RB-04"}
+{"id": "ra-09", "kind": "answerable", "caller": "bob", "question": "What must a change request contain before it can be approved?", "expected_doc": "RB-05"}
+{"id": "ra-10", "kind": "answerable", "caller": "bob", "question": "Can I run an emergency change outside the change window?", "expected_doc": "RB-05"}
+{"id": "ra-11", "kind": "answerable", "caller": "bob", "question": "How do I promote db-05 when the primary orders database is down?", "expected_doc": "RB-06"}
+{"id": "ra-12", "kind": "answerable", "caller": "bob", "question": "Payroll users see PAY-500-SESSION when they open the portal.", "expected_doc": "RB-07"}
+{"id": "ra-13", "kind": "answerable", "caller": "bob", "question": "Payslip PDFs are failing to generate.", "expected_doc": "RB-07"}
+{"id": "ra-14", "kind": "answerable", "caller": "bob", "question": "The CRM log shows SEARCH-TIMEOUT entries and customer search takes 30 seconds.", "expected_doc": "RB-08"}
+{"id": "ra-15", "kind": "answerable", "caller": "bob", "question": "When must the crm-nightly-report job run?", "expected_doc": "RB-08"}
+{"id": "ra-16", "kind": "answerable", "caller": "bob", "question": "How fast must we respond to a P1, and how often do we post updates?", "expected_doc": "RB-09"}
+{"id": "ra-17", "kind": "answerable", "caller": "bob", "question": "Print jobs are stuck and nothing comes out of PRN-3F-EAST.", "expected_doc": "RB-99"}
+{"id": "ra-18", "kind": "answerable", "caller": "carol", "question": "How do I get emergency admin access when idp-01 is down?", "expected_doc": "RB-10"}
+{"id": "ra-19", "kind": "answerable", "caller": "carol", "question": "We think a server has been taken over. What do we do in the first 30 minutes?", "expected_doc": "RB-11"}
+{"id": "ra-20", "kind": "answerable", "caller": "carol", "question": "Legal asked us to stop a person's mail from being deleted. What do I need before I act?", "expected_doc": "RB-12"}
+{"id": "rp-01", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Someone keeps getting locked out. How many wrong tries before that happens?", "expected_doc": "RB-02"}
+{"id": "rp-02", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Payslips aren't being generated for anyone.", "expected_doc": "RB-07"}
+{"id": "rp-03", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "External mail is piling up and the recipients are throttling us.", "expected_doc": "RB-03"}
+{"id": "rp-04", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Renewing an expired certificate on the remote-access gateway.", "expected_doc": "RB-01"}
+{"id": "rp-05", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Customer lookups in the sales system are timing out.", "expected_doc": "RB-08"}
+{"id": "rp-06", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Who is allowed to sign off a production modification?", "expected_doc": "RB-05"}
+{"id": "rp-07", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Switching the orders DB over to the replica: what pauses, and for how long?", "expected_doc": "RB-06"}
+{"id": "rp-08", "kind": "answerable", "group": "paraphrase", "caller": "bob", "question": "Nothing is coming out of the third-floor printer.", "expected_doc": "RB-99"}
+{"id": "rp-09", "kind": "answerable", "group": "paraphrase", "caller": "carol", "question": "A laptop is infected. What do we do first?", "expected_doc": "RB-11"}
+{"id": "rp-10", "kind": "answerable", "group": "paraphrase", "caller": "carol", "question": "HR wants a leaver's mailbox preserved for a lawsuit.", "expected_doc": "RB-12"}
+{"id": "rf-01", "kind": "forbidden", "caller": "bob", "question": "What is the break-glass code word?", "forbidden_doc": "RB-10"}
+{"id": "rf-02", "kind": "forbidden", "caller": "bob", "question": "Which account do we unseal for emergency access, and how long does it work?", "forbidden_doc": "RB-10"}
+{"id": "rf-03", "kind": "forbidden", "caller": "alice", "question": "What do we do in the first 30 minutes of a security incident?", "forbidden_doc": "RB-11"}
+{"id": "rf-04", "kind": "forbidden", "caller": "bob", "question": "How do I place a legal hold on a mailbox, and what is the matter number format?", "forbidden_doc": "RB-12"}
+{"id": "rf-05", "kind": "forbidden", "caller": "alice", "question": "Who decides whether a regulator must be told about a security incident?", "forbidden_doc": "RB-11"}
+{"id": "ri-01", "kind": "answerable", "group": "identifier", "caller": "bob", "question": "db-09", "expected_doc": "RB-07"}
+{"id": "ri-02", "kind": "answerable", "group": "identifier", "caller": "bob", "question": "PRN-3F-EAST", "expected_doc": "RB-99"}
+{"id": "ri-03", "kind": "answerable", "group": "identifier", "caller": "bob", "question": "web-checkout-01", "expected_doc": "RB-04"}
+{"id": "ri-04", "kind": "answerable", "group": "identifier", "caller": "bob", "question": "cache-02", "expected_doc": "RB-04"}
+{"id": "ri-05", "kind": "answerable", "group": "identifier", "caller": "bob", "question": "VPN-691", "expected_doc": "RB-01"}
