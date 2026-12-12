@@ -3,10 +3,13 @@
 anthropic==2.8.0
 python-dotenv==1.2.4
 pydantic==2.14.3
-# The ServiceDesk mock service (code/servicedesk/, from Session 4). Tested together with the pins above on 2026-11-15 with Python 3.13.
+# The ServiceDesk mock service (src/servicedesk/, from Session 4). Tested together with the pins above on 2026-11-15 with Python 3.13.
 fastapi==0.163.1
 uvicorn==0.54.0
-# Session 4 (code/s4/). mcp: the MCP SDK, whose server class is MCPServer in mcp.server.mcpserver (FastMCP is gone in 2.x).
+# Session 4 (src/s4/). mcp: the MCP SDK, whose server class is MCPServer in mcp.server.mcpserver (FastMCP is gone in 2.x).
 # jsonschema: checks tool arguments against the tool's input schema (mcp needs it too). Tested together with the pins above on 2026-11-16.
 mcp==2.3.0
 jsonschema==4.26.0
+# Session 5 (src/s5/). chromadb: the vector database that stores and searches the runbook chunks. It adds 63 packages,
+# about 430 MB on disk. Its embedding model (all-MiniLM-L6-v2, 83 MB) downloads on first use to ~/.cache/chroma.
+chromadb==1.5.9
