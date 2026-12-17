@@ -41,7 +41,7 @@ def build_collection(chunks):
         documents.append(searchable(chunk))                            # the text Chroma embeds
         metadatas.append({"classification": chunk["classification"]})  # a label to filter on, in step 3
     client = chromadb.EphemeralClient()
-    collection = client.create_collection("runbooks", metadata={"hnsw:space": "cosine"})   # cosine: compare directions
+    collection = client.create_collection("runbooks")
     collection.add(ids=ids, documents=documents, metadatas=metadatas)
     return collection
 

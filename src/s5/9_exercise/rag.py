@@ -1,5 +1,5 @@
-# Homework: put today's pipeline into one module that later sessions can import. Session 6's router will call
-# answer(question, caller, retriever); Session 7's runbook tool uses CALLERS and Retriever.
+# Homework: put today's pipeline into one module that a program could import, as practice in building one module
+# from the step programs. No Session 6 program imports it: Session 6's 3a_agentic_rag.py hands the same search to an agent.
 # main.py, model.toml and model_adapter.py are finished. Fill in every TODO until `python main.py` says ok on every line.
 # Each TODO names the step program (in src/s5/) whose code you move in. Copy it, then adapt it as the TODO says.
 # The settings, prompts and the list of people below are given: use them, do not retype them.
@@ -34,7 +34,7 @@ NO_DEFENCES = {"delimit": False, "hardened_system": False, "sanitize": False, "v
 
 # step 3a
 # The ServiceDesk dev users and their scopes (src/servicedesk/README.md). A real system reads them from a checked
-# login token (Session 8). The token is what the tool layer sends to ServiceDesk for this person (Session 7).
+# login token. The token is what a tool sends to ServiceDesk for this person (Session 6's agents do this).
 CALLERS = {
     "alice": {"name": "alice",
               "role": "requester",

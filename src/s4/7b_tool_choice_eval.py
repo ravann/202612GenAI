@@ -66,7 +66,7 @@ if len(sys.argv) > 2:
 DRAFTS = []                      # Segment 4: the third argument "drafts" adds two of the generator's drafts
 if len(sys.argv) > 3 and sys.argv[3] == "drafts":
     DRAFTS = ["approve_change", "update_incident"]     # hidden and wrapped in Segment 4's curation: what if we had not?
-MAX_COST = 0.50                  # USD per eval run: the run stops when the spend passes this
+MAX_COST = 0.5                   # USD per eval run: the run stops when the spend passes this
 ABORT_AFTER = 3                  # this many api failures in a row mean the setup is broken, not the tools
 MAX_API_SHARE = 0.10             # more api failures than this and the pass rate is not trustworthy
 MIN_PASS = 0.90                  # overall; the cases marked critical must pass every run

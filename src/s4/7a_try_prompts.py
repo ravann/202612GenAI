@@ -102,7 +102,12 @@ PROMPTS = ["What is open for the crm service?",                            # a c
            "Which assets does INC-0013 involve, and what depends on them?", # several steps
            "Assign INC-0031 to dave."]                                     # a write: refused unless the host is trusted
 
+PROMPTS = [PROMPTS[4]]
+
 if __name__ == "__main__":
+
+    print(f"COMPASS_HOST_CONFIRMS: {os.environ.get('COMPASS_HOST_CONFIRMS', '0')} (1=trusted host, 0=untrusted host)")
+
     prompts = PROMPTS                                  # 7a: the list, not one prompt
     if len(sys.argv) > 1:                              # or your own request
         prompts = [sys.argv[1]]

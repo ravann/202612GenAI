@@ -57,7 +57,7 @@ def ask_with_tool(question, tool, function, max_steps=5):
                 print(f"{GREEN}  step {step} -> {block.name}({json.dumps(block.input)}){RESET}")
                 out = function(block.input)
                 text = json.dumps(out)
-                print(f"           <- {len(text)} characters: {text[:120]}...")
+                print(f"           <- {len(text)} characters: {text}")
                 results.append({"type": "tool_result", "tool_use_id": block.id, "content": text})
         messages.append({"role": "user", "content": results})
     price_in, price_out = config.prices[config.model]          # USD per million tokens

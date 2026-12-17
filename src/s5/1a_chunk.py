@@ -51,22 +51,23 @@ def chunk_runbook(runbook):
 
 if __name__ == "__main__":
 
-    # Load the runbooks and cut them into chunks
+    # Step 1: Load the runbooks and cut them into chunks
     runbooks = load_runbooks()
     chunks = []
     for runbook in runbooks:
         chunks.extend(chunk_runbook(runbook))
     print(f"{CYAN}{len(runbooks)} runbooks -> {len(chunks)} chunks{RESET}\n")
 
-    # The chunks of one runbook, with their sizes
+    # Step 2: Display the chunks of one runbook, with their sizes
     shown = []
     for chunk in chunks:
         if chunk["doc_id"] == SHOW:
             shown.append(chunk)
+    print(f"{CYAN}Loaded chunks{RESET}")
     for chunk in shown:
         print(f"{chunk['id']:8} {len(chunk['text']):4} characters   ## {chunk['heading']}")
 
-    # Inspect one chunk's labels
+    # Step 3: Inspect one chunk's labels
     chunk = shown[2]
     print(f"\n{CYAN}The labels on {chunk['id']}:{RESET}")
     for key in chunk.keys():

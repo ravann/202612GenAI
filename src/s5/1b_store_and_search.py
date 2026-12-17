@@ -11,7 +11,6 @@ import chromadb
 CYAN, YELLOW, GREEN, RED, RESET = "\033[36m", "\033[33m", "\033[32m", "\033[31m", "\033[0m"
 
 SEED = Path(__file__).parent.parent / "servicedesk" / "seed"     # runbooks.json (the labels) and runbooks/*.md
-QUESTION = "How long until a locked account unlocks by itself?"          # change this line
 
 # ---------- NEW in this step ----------
 
@@ -30,7 +29,7 @@ def build_collection(chunks):
         documents.append(searchable(chunk))                            # the text Chroma embeds
         metadatas.append({"classification": chunk["classification"]})  # a label to filter on, in step 3
     client = chromadb.EphemeralClient()
-    collection = client.create_collection("runbooks", metadata={"hnsw:space": "cosine"})   # cosine: compare directions
+    collection = client.create_collection("runbooks")
     collection.add(ids=ids, documents=documents, metadatas=metadatas)
     return collection
 
@@ -77,17 +76,19 @@ def chunk_runbook(runbook):
 
 if __name__ == "__main__":
 
-    # Load the runbooks and cut them into chunks (step 1a)
+    # Step 1: Load the runbooks and cut them into chunks (step 1a)
     runbooks = load_runbooks()
     chunks = []
     for runbook in runbooks:
         chunks.extend(chunk_runbook(runbook))
 
-    # Put the chunks into Chroma
+    # Step 2: Put the chunks into Chroma
     collection = build_collection(chunks)
     print(f"{CYAN}{collection.count()} chunks stored.{RESET}\n")
 
-    # Search: the five chunks closest in meaning to the question
+    QUESTION = "How long until a locked account unlocks by itself?"          # change this line
+
+    # Step 3: Search: the five chunks closest in meaning to the question
     found = collection.query(query_texts=[QUESTION], n_results=5)
     ids = found["ids"][0]                              # Chroma answers a list of questions: [0] is our only one
     distances = found["distances"][0]
