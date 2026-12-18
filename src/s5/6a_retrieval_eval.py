@@ -239,8 +239,7 @@ if __name__ == "__main__":
         colour = RED
     else:
         colour = CYAN
-    print(f"{colour}leaks: {len(leaks)} of {len(cases)} questions gave the person asking a chunk they may not read"
-          f"{RESET}")
+    print(f"{colour}leaks: {len(leaks)} of {len(cases)} questions gave the person asking a chunk they do not have access to{RESET}")
     for leak in leaks:
         print(f"{RED}   - {leak}{RESET}")
     print(f"{CYAN}saved {save_report(report, HERE / 'reports', 'retrieval')}{RESET}")
