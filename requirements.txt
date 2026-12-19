@@ -13,3 +13,5 @@ jsonschema==4.26.0
 # Session 5 (src/s5/). chromadb: the vector database that stores and searches the runbook chunks. It adds 63 packages,
 # about 430 MB on disk. Its embedding model (all-MiniLM-L6-v2, 83 MB) downloads on first use to ~/.cache/chroma.
 chromadb==1.5.9
+# tokenizers: chromadb 1.5.9 calls Tokenizer.enable_truncation(), which tokenizers 1.0.0 removed. Keep it below 1.0.
+tokenizers==0.23.3
